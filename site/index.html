@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desembaraço</title>
+<meta name="description" content="Quanto custa trazer sua carga para o Brasil antes e depois da CBS, com a conta aberta.">
+<meta name="theme-color" content="#12324a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2312324a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23f2b632' d='M5 6h22v6H5z'/%3E%3Cpath fill='%23d9573f' d='M5 13h22v6H5z'/%3E%3Cpath fill='%23dfe8ec' d='M5 20h22v6H5z'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topo">
+  <div class="faixa">
+    <p class="marca">Desembaraço</p>
+    <h1 id="manchete" aria-live="polite">Quanto custa trazer sua carga antes e depois da CBS</h1>
+    <p id="explica" class="explica"></p>
+  </div>
+</header>
+
+<main class="faixa">
+  <section class="mesa" aria-label="Simulação">
+    <form id="carga" autocomplete="off">
+      <fieldset>
+        <legend>Carga</legend>
+        <label class="largo">Mercadoria (US$)<input id="mercadoria" name="mercadoria" inputmode="decimal" value="20.000"></label>
+        <label>Frete (US$)<input id="frete" name="frete" inputmode="decimal" value="2.800"></label>
+        <label>Seguro (US$)<input id="seguro" name="seguro" inputmode="decimal" value="120"></label>
+        <label>Câmbio (R$)<input id="cambio" name="cambio" inputmode="decimal" value="5,40"></label>
+        <label>Adições<input id="adicoes" name="adicoes" inputmode="numeric" value="1"></label>
+        <label>Transporte<select id="modal" name="modal"><option value="maritimo">Marítimo</option><option value="aereo">Aéreo</option><option value="rodoviario">Rodoviário</option></select></label>
+        <label>Destino<select id="uf" name="uf"></select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Produto</legend>
+        <label>II (%)<input id="ii" name="ii" inputmode="decimal" value="16"></label>
+        <label>IPI (%)<input id="ipi" name="ipi" inputmode="decimal" value="6,5"></label>
+        <label>ICMS (%)<input id="icms" name="icms" inputmode="decimal" aria-describedby="dica-icms"></label>
+        <label>Fundo de pobreza (%)<input id="fcp" name="fcp" inputmode="decimal" value="0"></label>
+        <p id="dica-icms" class="dica largo"></p>
+        <label class="marcar largo"><input type="checkbox" id="mantemIpi" name="mantemIpi">Mantém IPI em 2027 (lista da Zona Franca)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Importador</legend>
+        <label class="largo">Regime<select id="comprador" name="comprador"><option value="lucro-real">Lucro Real</option><option value="lucro-presumido">Lucro Presumido</option><option value="simples">Simples Nacional</option></select></label>
+        <label>Desp. aduaneiras (R$)<input id="despesasAduaneiras" name="despesasAduaneiras" inputmode="decimal" value="0"></label>
+        <label>Outros custos (R$)<input id="outrosCustos" name="outrosCustos" inputmode="decimal" value="4.500"></label>
+        <label class="marcar largo"><input type="checkbox" id="cbsIbsNaBaseDoIcms" name="cbsIbsNaBaseDoIcms" checked>Somar CBS e IBS na base do ICMS</label>
+        <p class="dica largo">É o que os estados cobram. A Justiça já deu decisões contrárias.</p>
+      </fieldset>
+      <p id="erro" class="erro" role="alert" hidden></p>
+      <button type="button" id="copiar">Copiar link desta simulação</button>
+    </form>
+
+    <div class="patio">
+      <div id="pilhas" class="pilhas"></div>
+      <div class="chao" aria-hidden="true"></div>
+      <div id="totais" class="totais"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A conta, linha por linha</h2>
+    <div class="rolagem"><table id="memoria"></table></div>
+    <ul id="avisos" class="avisos"></ul>
+  </section>
+
+  <section class="codigo">
+    <div>
+      <h2>No seu sistema</h2>
+      <p>A tela usa a biblioteca de código aberto <code>desembaraco</code>. Ela não tem dependências, faz a conta em centavos inteiros e devolve a base, a fórmula e a norma de cada tributo.</p>
+    </div>
+    <pre tabindex="0"><code>import { compararVirada } from 'desembaraco';
+
+const { antes, depois } = compararVirada({
+  mercadoria: 20000, frete: 2800, seguro: 120,
+  cambio: 5.4, modal: 'maritimo', uf: 'SC',
+  aliquotas: { ii: 16, ipi: 6.5 },
+});</code></pre>
+  </section>
+
+  <section>
+    <h2>O que esta conta não cobre</h2>
+    <p class="texto">Substituição tributária, Imposto Seletivo, regimes especiais como drawback e ex-tarifário, benefícios estaduais e remessas de pessoa física. A alíquota de ICMS sugerida é a geral do estado, e seu produto pode ter outra. Os créditos supõem revenda tributada. Use como estimativa e confirme com seu contador ou despachante.</p>
+  </section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

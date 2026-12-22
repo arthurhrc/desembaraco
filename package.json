@@ -1,0 +1,53 @@
+{
+  "name": "desembaraco",
+  "version": "0.1.0",
+  "description": "Custo de importação no Brasil, antes e depois da CBS: II, IPI, PIS/Cofins, CBS, IBS, AFRMM, Siscomex e ICMS com memória de cálculo.",
+  "license": "MIT",
+  "author": "Arthur Carvalho",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "importacao",
+    "impostos",
+    "icms",
+    "cbs",
+    "ibs",
+    "siscomex",
+    "afrmm",
+    "duimp",
+    "reforma-tributaria",
+    "landed-cost"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "vite site",
+    "site": "vite build site",
+    "prepack": "yarn build"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "5.2.5",
+    "@fontsource/barlow-condensed": "5.2.5",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.7"
+  },
+  "resolutions": {
+    "vite": "6.4.6"
+  }
+}
