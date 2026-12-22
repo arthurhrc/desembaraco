@@ -4,10 +4,36 @@
   "installCommand": "yarn install --frozen-lockfile",
   "buildCommand": "yarn site",
   "outputDirectory": "site/dist",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "desembaraco.vercel.app"
+        }
+      ],
+      "destination": "https://desembaraco.arthurcarvalho.dev/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [
+      "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "desembaraco.vercel.app"
+        }
+      ],
+      "destination": "https://desembaraco.arthurcarvalho.dev/$1",
+      "permanent": true
+    }
+  ],
+  "headers": [
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
